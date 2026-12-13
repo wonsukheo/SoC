@@ -1,0 +1,29 @@
+# 1. Load kernel modules
+sudo insmod spi_driver.ko
+sudo insmod spi_expander.ko
+lsmod | grep spi
+
+# 2. Sysfs control & word_size save/restore check
+echo 400000 | sudo tee /sys/kernel/spi/clock_rate
+echo 16 | sudo tee /sys/kernel/spi/word_size
+echo out | sudo tee /sys/kernel/spi_expander/7/dir
+echo in | sudo tee /sys/kernel/spi_expander/5/dir
+echo true | sudo tee /sys/kernel/spi_expander/5/pullup
+echo 1 | sudo tee /sys/kernel/spi_expander/7/data
+cat /sys/kernel/spi_expander/7/data
+cat /sys/kernel/spi_expander/5/data
+cat /sys/kernel/spi/word_size
+
+# 3. User-space C app (run stopGo separately since it loops until Ctrl+C)
+sudo ./spi_expander_app led1hz5sec
+sudo ./spi control
+# sudo ./spi_expander_app stopGo
+
+# 4. CS3 + Mode 3 check & clean unload
+echo 3 | sudo tee /sys/kernel/spi/cs_select
+echo 3 | sudo tee /sys/kernel/spi/3/mode
+echo 1 | sudo tee /sys/kernel/spi_expander/7/data
+
+sudo rmmod spi_expander
+sudo rmmod spi_driver
+dmesg | tail -n 5
