@@ -6,7 +6,7 @@
 
 Custom AXI4-Lite SPI Master IP core designed from scratch in SystemVerilog on the Xilinx XUP Blackboard (Zynq-7000 SoC), paired with a layered Linux kernel driver stack (`spi_driver.ko`, `spi_expander.ko`) and user-space C application to control an external MCP23S08 8-bit GPIO expander.
 
-> **[Full Project Report (PDF)](./project_report_Brian(WonSuk) Heo.docx)** · **[Hardware Demo Video (Stop/Go LED + Pushbutton)](https://YOUR_VIDEO_LINK_HERE)**
+> **[Full Project Report (PDF)](./project_report_Brian(WonSuk) Heo.docx)** · **[Hardware Demo Video (Stop/Go LED + Pushbutton)]([https://youtu.be/iiW40gCkOPM])**
 
 ---
 
