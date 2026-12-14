@@ -12,7 +12,7 @@ Custom AXI4-Lite SPI Master IP core designed from scratch in SystemVerilog on th
 
 ## Hardware Demo & Architecture
 
-![Circuit Setup — XUP Blackboard wired to MCP23S08 GPIO Expander](./documents/circuit_setup.jpg)
+![Circuit Setup — XUP Blackboard wired to MCP23S08 GPIO Expander](./documents/gpio_expander_circuit.png)
 
 ```text
 User Space (Bash / spi_expander_app)
